@@ -1,0 +1,20 @@
+services:
+  entity-postgres:
+    image: postgres:16-alpine
+    container_name: entity-postgres
+    environment:
+      POSTGRES_USER: entity
+      POSTGRES_PASSWORD: entity
+      POSTGRES_DB: entity
+    ports:
+      - "5436:5432"
+    volumes:
+      - entity_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U entity -d entity"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  entity_pgdata:
