@@ -23,8 +23,11 @@ FROM alpine:3.22
 RUN addgroup -S entity \
     && adduser -S -G entity entity
 
+WORKDIR /app
+
 COPY --from=build /out/entity /usr/local/bin/entity
 COPY --from=build /out/entity-migrate /usr/local/bin/entity-migrate
+COPY --from=build /src/migrations ./migrations
 
 USER entity
 EXPOSE 50054
