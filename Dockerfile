@@ -20,8 +20,8 @@ RUN mkdir -p /out \
 
 FROM alpine:3.22
 
-RUN addgroup -S -g 65533 entity \
-    && adduser -S -u 65533 -G entity entity
+RUN addgroup -S -g 65534 entity \
+    && adduser -S -u 65534 -G entity entity
 
 COPY --from=build /out/entity /usr/local/bin/entity
 COPY --from=build /out/entity-migrate /usr/local/bin/entity-migrate
