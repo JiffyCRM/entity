@@ -871,6 +871,157 @@ func (x *ListEntitiesResponse) GetEntities() []*EntityDefinition {
 	return nil
 }
 
+type EntityWithFields struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Entity        *EntityDefinition      `protobuf:"bytes,1,opt,name=entity,proto3" json:"entity,omitempty"`
+	Fields        []*FieldDefinition     `protobuf:"bytes,2,rep,name=fields,proto3" json:"fields,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EntityWithFields) Reset() {
+	*x = EntityWithFields{}
+	mi := &file_entity_v1_entity_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EntityWithFields) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EntityWithFields) ProtoMessage() {}
+
+func (x *EntityWithFields) ProtoReflect() protoreflect.Message {
+	mi := &file_entity_v1_entity_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EntityWithFields.ProtoReflect.Descriptor instead.
+func (*EntityWithFields) Descriptor() ([]byte, []int) {
+	return file_entity_v1_entity_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *EntityWithFields) GetEntity() *EntityDefinition {
+	if x != nil {
+		return x.Entity
+	}
+	return nil
+}
+
+func (x *EntityWithFields) GetFields() []*FieldDefinition {
+	if x != nil {
+		return x.Fields
+	}
+	return nil
+}
+
+type GetOrganizationEntitiesJsonRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GetOrganizationEntitiesJsonRequest) Reset() {
+	*x = GetOrganizationEntitiesJsonRequest{}
+	mi := &file_entity_v1_entity_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetOrganizationEntitiesJsonRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetOrganizationEntitiesJsonRequest) ProtoMessage() {}
+
+func (x *GetOrganizationEntitiesJsonRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_entity_v1_entity_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetOrganizationEntitiesJsonRequest.ProtoReflect.Descriptor instead.
+func (*GetOrganizationEntitiesJsonRequest) Descriptor() ([]byte, []int) {
+	return file_entity_v1_entity_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *GetOrganizationEntitiesJsonRequest) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+type GetOrganizationEntitiesJsonResponse struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Entities []*EntityWithFields    `protobuf:"bytes,1,rep,name=entities,proto3" json:"entities,omitempty"`
+	// protojson encoding of this response's entities (the json field itself
+	// is empty during encoding and omitted), for consumers that want the
+	// whole organization schema as a single JSON document.
+	Json          string `protobuf:"bytes,2,opt,name=json,proto3" json:"json,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetOrganizationEntitiesJsonResponse) Reset() {
+	*x = GetOrganizationEntitiesJsonResponse{}
+	mi := &file_entity_v1_entity_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetOrganizationEntitiesJsonResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetOrganizationEntitiesJsonResponse) ProtoMessage() {}
+
+func (x *GetOrganizationEntitiesJsonResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_entity_v1_entity_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetOrganizationEntitiesJsonResponse.ProtoReflect.Descriptor instead.
+func (*GetOrganizationEntitiesJsonResponse) Descriptor() ([]byte, []int) {
+	return file_entity_v1_entity_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *GetOrganizationEntitiesJsonResponse) GetEntities() []*EntityWithFields {
+	if x != nil {
+		return x.Entities
+	}
+	return nil
+}
+
+func (x *GetOrganizationEntitiesJsonResponse) GetJson() string {
+	if x != nil {
+		return x.Json
+	}
+	return ""
+}
+
 type CreateFieldRequest struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	OrganizationId    string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
@@ -891,7 +1042,7 @@ type CreateFieldRequest struct {
 
 func (x *CreateFieldRequest) Reset() {
 	*x = CreateFieldRequest{}
-	mi := &file_entity_v1_entity_proto_msgTypes[12]
+	mi := &file_entity_v1_entity_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -903,7 +1054,7 @@ func (x *CreateFieldRequest) String() string {
 func (*CreateFieldRequest) ProtoMessage() {}
 
 func (x *CreateFieldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_v1_entity_proto_msgTypes[12]
+	mi := &file_entity_v1_entity_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -916,7 +1067,7 @@ func (x *CreateFieldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateFieldRequest.ProtoReflect.Descriptor instead.
 func (*CreateFieldRequest) Descriptor() ([]byte, []int) {
-	return file_entity_v1_entity_proto_rawDescGZIP(), []int{12}
+	return file_entity_v1_entity_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *CreateFieldRequest) GetOrganizationId() string {
@@ -1012,7 +1163,7 @@ type CreateFieldResponse struct {
 
 func (x *CreateFieldResponse) Reset() {
 	*x = CreateFieldResponse{}
-	mi := &file_entity_v1_entity_proto_msgTypes[13]
+	mi := &file_entity_v1_entity_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1024,7 +1175,7 @@ func (x *CreateFieldResponse) String() string {
 func (*CreateFieldResponse) ProtoMessage() {}
 
 func (x *CreateFieldResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_v1_entity_proto_msgTypes[13]
+	mi := &file_entity_v1_entity_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1037,7 +1188,7 @@ func (x *CreateFieldResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateFieldResponse.ProtoReflect.Descriptor instead.
 func (*CreateFieldResponse) Descriptor() ([]byte, []int) {
-	return file_entity_v1_entity_proto_rawDescGZIP(), []int{13}
+	return file_entity_v1_entity_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *CreateFieldResponse) GetField() *FieldDefinition {
@@ -1057,7 +1208,7 @@ type GetFieldRequest struct {
 
 func (x *GetFieldRequest) Reset() {
 	*x = GetFieldRequest{}
-	mi := &file_entity_v1_entity_proto_msgTypes[14]
+	mi := &file_entity_v1_entity_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1069,7 +1220,7 @@ func (x *GetFieldRequest) String() string {
 func (*GetFieldRequest) ProtoMessage() {}
 
 func (x *GetFieldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_v1_entity_proto_msgTypes[14]
+	mi := &file_entity_v1_entity_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1082,7 +1233,7 @@ func (x *GetFieldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFieldRequest.ProtoReflect.Descriptor instead.
 func (*GetFieldRequest) Descriptor() ([]byte, []int) {
-	return file_entity_v1_entity_proto_rawDescGZIP(), []int{14}
+	return file_entity_v1_entity_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GetFieldRequest) GetOrganizationId() string {
@@ -1108,7 +1259,7 @@ type GetFieldResponse struct {
 
 func (x *GetFieldResponse) Reset() {
 	*x = GetFieldResponse{}
-	mi := &file_entity_v1_entity_proto_msgTypes[15]
+	mi := &file_entity_v1_entity_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1120,7 +1271,7 @@ func (x *GetFieldResponse) String() string {
 func (*GetFieldResponse) ProtoMessage() {}
 
 func (x *GetFieldResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_v1_entity_proto_msgTypes[15]
+	mi := &file_entity_v1_entity_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1133,7 +1284,7 @@ func (x *GetFieldResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFieldResponse.ProtoReflect.Descriptor instead.
 func (*GetFieldResponse) Descriptor() ([]byte, []int) {
-	return file_entity_v1_entity_proto_rawDescGZIP(), []int{15}
+	return file_entity_v1_entity_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetFieldResponse) GetField() *FieldDefinition {
@@ -1160,7 +1311,7 @@ type UpdateFieldRequest struct {
 
 func (x *UpdateFieldRequest) Reset() {
 	*x = UpdateFieldRequest{}
-	mi := &file_entity_v1_entity_proto_msgTypes[16]
+	mi := &file_entity_v1_entity_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1172,7 +1323,7 @@ func (x *UpdateFieldRequest) String() string {
 func (*UpdateFieldRequest) ProtoMessage() {}
 
 func (x *UpdateFieldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_v1_entity_proto_msgTypes[16]
+	mi := &file_entity_v1_entity_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1185,7 +1336,7 @@ func (x *UpdateFieldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateFieldRequest.ProtoReflect.Descriptor instead.
 func (*UpdateFieldRequest) Descriptor() ([]byte, []int) {
-	return file_entity_v1_entity_proto_rawDescGZIP(), []int{16}
+	return file_entity_v1_entity_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *UpdateFieldRequest) GetOrganizationId() string {
@@ -1260,7 +1411,7 @@ type UpdateFieldResponse struct {
 
 func (x *UpdateFieldResponse) Reset() {
 	*x = UpdateFieldResponse{}
-	mi := &file_entity_v1_entity_proto_msgTypes[17]
+	mi := &file_entity_v1_entity_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1272,7 +1423,7 @@ func (x *UpdateFieldResponse) String() string {
 func (*UpdateFieldResponse) ProtoMessage() {}
 
 func (x *UpdateFieldResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_v1_entity_proto_msgTypes[17]
+	mi := &file_entity_v1_entity_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1285,7 +1436,7 @@ func (x *UpdateFieldResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateFieldResponse.ProtoReflect.Descriptor instead.
 func (*UpdateFieldResponse) Descriptor() ([]byte, []int) {
-	return file_entity_v1_entity_proto_rawDescGZIP(), []int{17}
+	return file_entity_v1_entity_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *UpdateFieldResponse) GetField() *FieldDefinition {
@@ -1305,7 +1456,7 @@ type DeleteFieldRequest struct {
 
 func (x *DeleteFieldRequest) Reset() {
 	*x = DeleteFieldRequest{}
-	mi := &file_entity_v1_entity_proto_msgTypes[18]
+	mi := &file_entity_v1_entity_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1317,7 +1468,7 @@ func (x *DeleteFieldRequest) String() string {
 func (*DeleteFieldRequest) ProtoMessage() {}
 
 func (x *DeleteFieldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_v1_entity_proto_msgTypes[18]
+	mi := &file_entity_v1_entity_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1330,7 +1481,7 @@ func (x *DeleteFieldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteFieldRequest.ProtoReflect.Descriptor instead.
 func (*DeleteFieldRequest) Descriptor() ([]byte, []int) {
-	return file_entity_v1_entity_proto_rawDescGZIP(), []int{18}
+	return file_entity_v1_entity_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *DeleteFieldRequest) GetOrganizationId() string {
@@ -1355,7 +1506,7 @@ type DeleteFieldResponse struct {
 
 func (x *DeleteFieldResponse) Reset() {
 	*x = DeleteFieldResponse{}
-	mi := &file_entity_v1_entity_proto_msgTypes[19]
+	mi := &file_entity_v1_entity_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1367,7 +1518,7 @@ func (x *DeleteFieldResponse) String() string {
 func (*DeleteFieldResponse) ProtoMessage() {}
 
 func (x *DeleteFieldResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_v1_entity_proto_msgTypes[19]
+	mi := &file_entity_v1_entity_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1380,7 +1531,7 @@ func (x *DeleteFieldResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteFieldResponse.ProtoReflect.Descriptor instead.
 func (*DeleteFieldResponse) Descriptor() ([]byte, []int) {
-	return file_entity_v1_entity_proto_rawDescGZIP(), []int{19}
+	return file_entity_v1_entity_proto_rawDescGZIP(), []int{22}
 }
 
 type ListFieldsRequest struct {
@@ -1393,7 +1544,7 @@ type ListFieldsRequest struct {
 
 func (x *ListFieldsRequest) Reset() {
 	*x = ListFieldsRequest{}
-	mi := &file_entity_v1_entity_proto_msgTypes[20]
+	mi := &file_entity_v1_entity_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1405,7 +1556,7 @@ func (x *ListFieldsRequest) String() string {
 func (*ListFieldsRequest) ProtoMessage() {}
 
 func (x *ListFieldsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_v1_entity_proto_msgTypes[20]
+	mi := &file_entity_v1_entity_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1418,7 +1569,7 @@ func (x *ListFieldsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFieldsRequest.ProtoReflect.Descriptor instead.
 func (*ListFieldsRequest) Descriptor() ([]byte, []int) {
-	return file_entity_v1_entity_proto_rawDescGZIP(), []int{20}
+	return file_entity_v1_entity_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ListFieldsRequest) GetOrganizationId() string {
@@ -1444,7 +1595,7 @@ type ListFieldsResponse struct {
 
 func (x *ListFieldsResponse) Reset() {
 	*x = ListFieldsResponse{}
-	mi := &file_entity_v1_entity_proto_msgTypes[21]
+	mi := &file_entity_v1_entity_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1456,7 +1607,7 @@ func (x *ListFieldsResponse) String() string {
 func (*ListFieldsResponse) ProtoMessage() {}
 
 func (x *ListFieldsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_v1_entity_proto_msgTypes[21]
+	mi := &file_entity_v1_entity_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1469,7 +1620,7 @@ func (x *ListFieldsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFieldsResponse.ProtoReflect.Descriptor instead.
 func (*ListFieldsResponse) Descriptor() ([]byte, []int) {
-	return file_entity_v1_entity_proto_rawDescGZIP(), []int{21}
+	return file_entity_v1_entity_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ListFieldsResponse) GetFields() []*FieldDefinition {
@@ -1489,7 +1640,7 @@ type SeedDefaultEntitiesRequest struct {
 
 func (x *SeedDefaultEntitiesRequest) Reset() {
 	*x = SeedDefaultEntitiesRequest{}
-	mi := &file_entity_v1_entity_proto_msgTypes[22]
+	mi := &file_entity_v1_entity_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1501,7 +1652,7 @@ func (x *SeedDefaultEntitiesRequest) String() string {
 func (*SeedDefaultEntitiesRequest) ProtoMessage() {}
 
 func (x *SeedDefaultEntitiesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_v1_entity_proto_msgTypes[22]
+	mi := &file_entity_v1_entity_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1514,7 +1665,7 @@ func (x *SeedDefaultEntitiesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SeedDefaultEntitiesRequest.ProtoReflect.Descriptor instead.
 func (*SeedDefaultEntitiesRequest) Descriptor() ([]byte, []int) {
-	return file_entity_v1_entity_proto_rawDescGZIP(), []int{22}
+	return file_entity_v1_entity_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *SeedDefaultEntitiesRequest) GetOrganizationId() string {
@@ -1540,7 +1691,7 @@ type SeedDefaultEntitiesResponse struct {
 
 func (x *SeedDefaultEntitiesResponse) Reset() {
 	*x = SeedDefaultEntitiesResponse{}
-	mi := &file_entity_v1_entity_proto_msgTypes[23]
+	mi := &file_entity_v1_entity_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1552,7 +1703,7 @@ func (x *SeedDefaultEntitiesResponse) String() string {
 func (*SeedDefaultEntitiesResponse) ProtoMessage() {}
 
 func (x *SeedDefaultEntitiesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_entity_v1_entity_proto_msgTypes[23]
+	mi := &file_entity_v1_entity_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1565,7 +1716,7 @@ func (x *SeedDefaultEntitiesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SeedDefaultEntitiesResponse.ProtoReflect.Descriptor instead.
 func (*SeedDefaultEntitiesResponse) Descriptor() ([]byte, []int) {
-	return file_entity_v1_entity_proto_rawDescGZIP(), []int{23}
+	return file_entity_v1_entity_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *SeedDefaultEntitiesResponse) GetEntities() []*EntityDefinition {
@@ -1648,7 +1799,15 @@ const file_entity_v1_entity_proto_rawDesc = "" +
 	"\x13ListEntitiesRequest\x12'\n" +
 	"\x0forganization_id\x18\x01 \x01(\tR\x0eorganizationId\"O\n" +
 	"\x14ListEntitiesResponse\x127\n" +
-	"\bentities\x18\x01 \x03(\v2\x1b.entity.v1.EntityDefinitionR\bentities\"\xbb\x03\n" +
+	"\bentities\x18\x01 \x03(\v2\x1b.entity.v1.EntityDefinitionR\bentities\"{\n" +
+	"\x10EntityWithFields\x123\n" +
+	"\x06entity\x18\x01 \x01(\v2\x1b.entity.v1.EntityDefinitionR\x06entity\x122\n" +
+	"\x06fields\x18\x02 \x03(\v2\x1a.entity.v1.FieldDefinitionR\x06fields\"M\n" +
+	"\"GetOrganizationEntitiesJsonRequest\x12'\n" +
+	"\x0forganization_id\x18\x01 \x01(\tR\x0eorganizationId\"r\n" +
+	"#GetOrganizationEntitiesJsonResponse\x127\n" +
+	"\bentities\x18\x01 \x03(\v2\x1b.entity.v1.EntityWithFieldsR\bentities\x12\x12\n" +
+	"\x04json\x18\x02 \x01(\tR\x04json\"\xbb\x03\n" +
 	"\x12CreateFieldRequest\x12'\n" +
 	"\x0forganization_id\x18\x01 \x01(\tR\x0eorganizationId\x12\x1b\n" +
 	"\tentity_id\x18\x02 \x01(\tR\bentityId\x12\x12\n" +
@@ -1721,13 +1880,14 @@ const file_entity_v1_entity_proto_rawDesc = "" +
 	"\x10FIELD_TYPE_EMAIL\x10\b\x12\x14\n" +
 	"\x10FIELD_TYPE_PHONE\x10\t\x12\x12\n" +
 	"\x0eFIELD_TYPE_URL\x10\n" +
-	"2\xfb\x06\n" +
+	"2\xf9\a\n" +
 	"\rEntityService\x12O\n" +
 	"\fCreateEntity\x12\x1e.entity.v1.CreateEntityRequest\x1a\x1f.entity.v1.CreateEntityResponse\x12F\n" +
 	"\tGetEntity\x12\x1b.entity.v1.GetEntityRequest\x1a\x1c.entity.v1.GetEntityResponse\x12O\n" +
 	"\fUpdateEntity\x12\x1e.entity.v1.UpdateEntityRequest\x1a\x1f.entity.v1.UpdateEntityResponse\x12O\n" +
 	"\fDeleteEntity\x12\x1e.entity.v1.DeleteEntityRequest\x1a\x1f.entity.v1.DeleteEntityResponse\x12O\n" +
-	"\fListEntities\x12\x1e.entity.v1.ListEntitiesRequest\x1a\x1f.entity.v1.ListEntitiesResponse\x12L\n" +
+	"\fListEntities\x12\x1e.entity.v1.ListEntitiesRequest\x1a\x1f.entity.v1.ListEntitiesResponse\x12|\n" +
+	"\x1bGetOrganizationEntitiesJson\x12-.entity.v1.GetOrganizationEntitiesJsonRequest\x1a..entity.v1.GetOrganizationEntitiesJsonResponse\x12L\n" +
 	"\vCreateField\x12\x1d.entity.v1.CreateFieldRequest\x1a\x1e.entity.v1.CreateFieldResponse\x12C\n" +
 	"\bGetField\x12\x1a.entity.v1.GetFieldRequest\x1a\x1b.entity.v1.GetFieldResponse\x12L\n" +
 	"\vUpdateField\x12\x1d.entity.v1.UpdateFieldRequest\x1a\x1e.entity.v1.UpdateFieldResponse\x12L\n" +
@@ -1749,78 +1909,86 @@ func file_entity_v1_entity_proto_rawDescGZIP() []byte {
 }
 
 var file_entity_v1_entity_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_entity_v1_entity_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_entity_v1_entity_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
 var file_entity_v1_entity_proto_goTypes = []any{
-	(FieldType)(0),                      // 0: entity.v1.FieldType
-	(*EntityDefinition)(nil),            // 1: entity.v1.EntityDefinition
-	(*FieldDefinition)(nil),             // 2: entity.v1.FieldDefinition
-	(*CreateEntityRequest)(nil),         // 3: entity.v1.CreateEntityRequest
-	(*CreateEntityResponse)(nil),        // 4: entity.v1.CreateEntityResponse
-	(*GetEntityRequest)(nil),            // 5: entity.v1.GetEntityRequest
-	(*GetEntityResponse)(nil),           // 6: entity.v1.GetEntityResponse
-	(*UpdateEntityRequest)(nil),         // 7: entity.v1.UpdateEntityRequest
-	(*UpdateEntityResponse)(nil),        // 8: entity.v1.UpdateEntityResponse
-	(*DeleteEntityRequest)(nil),         // 9: entity.v1.DeleteEntityRequest
-	(*DeleteEntityResponse)(nil),        // 10: entity.v1.DeleteEntityResponse
-	(*ListEntitiesRequest)(nil),         // 11: entity.v1.ListEntitiesRequest
-	(*ListEntitiesResponse)(nil),        // 12: entity.v1.ListEntitiesResponse
-	(*CreateFieldRequest)(nil),          // 13: entity.v1.CreateFieldRequest
-	(*CreateFieldResponse)(nil),         // 14: entity.v1.CreateFieldResponse
-	(*GetFieldRequest)(nil),             // 15: entity.v1.GetFieldRequest
-	(*GetFieldResponse)(nil),            // 16: entity.v1.GetFieldResponse
-	(*UpdateFieldRequest)(nil),          // 17: entity.v1.UpdateFieldRequest
-	(*UpdateFieldResponse)(nil),         // 18: entity.v1.UpdateFieldResponse
-	(*DeleteFieldRequest)(nil),          // 19: entity.v1.DeleteFieldRequest
-	(*DeleteFieldResponse)(nil),         // 20: entity.v1.DeleteFieldResponse
-	(*ListFieldsRequest)(nil),           // 21: entity.v1.ListFieldsRequest
-	(*ListFieldsResponse)(nil),          // 22: entity.v1.ListFieldsResponse
-	(*SeedDefaultEntitiesRequest)(nil),  // 23: entity.v1.SeedDefaultEntitiesRequest
-	(*SeedDefaultEntitiesResponse)(nil), // 24: entity.v1.SeedDefaultEntitiesResponse
-	(*timestamppb.Timestamp)(nil),       // 25: google.protobuf.Timestamp
+	(FieldType)(0),                              // 0: entity.v1.FieldType
+	(*EntityDefinition)(nil),                    // 1: entity.v1.EntityDefinition
+	(*FieldDefinition)(nil),                     // 2: entity.v1.FieldDefinition
+	(*CreateEntityRequest)(nil),                 // 3: entity.v1.CreateEntityRequest
+	(*CreateEntityResponse)(nil),                // 4: entity.v1.CreateEntityResponse
+	(*GetEntityRequest)(nil),                    // 5: entity.v1.GetEntityRequest
+	(*GetEntityResponse)(nil),                   // 6: entity.v1.GetEntityResponse
+	(*UpdateEntityRequest)(nil),                 // 7: entity.v1.UpdateEntityRequest
+	(*UpdateEntityResponse)(nil),                // 8: entity.v1.UpdateEntityResponse
+	(*DeleteEntityRequest)(nil),                 // 9: entity.v1.DeleteEntityRequest
+	(*DeleteEntityResponse)(nil),                // 10: entity.v1.DeleteEntityResponse
+	(*ListEntitiesRequest)(nil),                 // 11: entity.v1.ListEntitiesRequest
+	(*ListEntitiesResponse)(nil),                // 12: entity.v1.ListEntitiesResponse
+	(*EntityWithFields)(nil),                    // 13: entity.v1.EntityWithFields
+	(*GetOrganizationEntitiesJsonRequest)(nil),  // 14: entity.v1.GetOrganizationEntitiesJsonRequest
+	(*GetOrganizationEntitiesJsonResponse)(nil), // 15: entity.v1.GetOrganizationEntitiesJsonResponse
+	(*CreateFieldRequest)(nil),                  // 16: entity.v1.CreateFieldRequest
+	(*CreateFieldResponse)(nil),                 // 17: entity.v1.CreateFieldResponse
+	(*GetFieldRequest)(nil),                     // 18: entity.v1.GetFieldRequest
+	(*GetFieldResponse)(nil),                    // 19: entity.v1.GetFieldResponse
+	(*UpdateFieldRequest)(nil),                  // 20: entity.v1.UpdateFieldRequest
+	(*UpdateFieldResponse)(nil),                 // 21: entity.v1.UpdateFieldResponse
+	(*DeleteFieldRequest)(nil),                  // 22: entity.v1.DeleteFieldRequest
+	(*DeleteFieldResponse)(nil),                 // 23: entity.v1.DeleteFieldResponse
+	(*ListFieldsRequest)(nil),                   // 24: entity.v1.ListFieldsRequest
+	(*ListFieldsResponse)(nil),                  // 25: entity.v1.ListFieldsResponse
+	(*SeedDefaultEntitiesRequest)(nil),          // 26: entity.v1.SeedDefaultEntitiesRequest
+	(*SeedDefaultEntitiesResponse)(nil),         // 27: entity.v1.SeedDefaultEntitiesResponse
+	(*timestamppb.Timestamp)(nil),               // 28: google.protobuf.Timestamp
 }
 var file_entity_v1_entity_proto_depIdxs = []int32{
-	25, // 0: entity.v1.EntityDefinition.created_at:type_name -> google.protobuf.Timestamp
-	25, // 1: entity.v1.EntityDefinition.updated_at:type_name -> google.protobuf.Timestamp
+	28, // 0: entity.v1.EntityDefinition.created_at:type_name -> google.protobuf.Timestamp
+	28, // 1: entity.v1.EntityDefinition.updated_at:type_name -> google.protobuf.Timestamp
 	0,  // 2: entity.v1.FieldDefinition.field_type:type_name -> entity.v1.FieldType
-	25, // 3: entity.v1.FieldDefinition.created_at:type_name -> google.protobuf.Timestamp
-	25, // 4: entity.v1.FieldDefinition.updated_at:type_name -> google.protobuf.Timestamp
+	28, // 3: entity.v1.FieldDefinition.created_at:type_name -> google.protobuf.Timestamp
+	28, // 4: entity.v1.FieldDefinition.updated_at:type_name -> google.protobuf.Timestamp
 	1,  // 5: entity.v1.CreateEntityResponse.entity:type_name -> entity.v1.EntityDefinition
 	1,  // 6: entity.v1.GetEntityResponse.entity:type_name -> entity.v1.EntityDefinition
 	1,  // 7: entity.v1.UpdateEntityResponse.entity:type_name -> entity.v1.EntityDefinition
 	1,  // 8: entity.v1.ListEntitiesResponse.entities:type_name -> entity.v1.EntityDefinition
-	0,  // 9: entity.v1.CreateFieldRequest.field_type:type_name -> entity.v1.FieldType
-	2,  // 10: entity.v1.CreateFieldResponse.field:type_name -> entity.v1.FieldDefinition
-	2,  // 11: entity.v1.GetFieldResponse.field:type_name -> entity.v1.FieldDefinition
-	2,  // 12: entity.v1.UpdateFieldResponse.field:type_name -> entity.v1.FieldDefinition
-	2,  // 13: entity.v1.ListFieldsResponse.fields:type_name -> entity.v1.FieldDefinition
-	1,  // 14: entity.v1.SeedDefaultEntitiesResponse.entities:type_name -> entity.v1.EntityDefinition
-	3,  // 15: entity.v1.EntityService.CreateEntity:input_type -> entity.v1.CreateEntityRequest
-	5,  // 16: entity.v1.EntityService.GetEntity:input_type -> entity.v1.GetEntityRequest
-	7,  // 17: entity.v1.EntityService.UpdateEntity:input_type -> entity.v1.UpdateEntityRequest
-	9,  // 18: entity.v1.EntityService.DeleteEntity:input_type -> entity.v1.DeleteEntityRequest
-	11, // 19: entity.v1.EntityService.ListEntities:input_type -> entity.v1.ListEntitiesRequest
-	13, // 20: entity.v1.EntityService.CreateField:input_type -> entity.v1.CreateFieldRequest
-	15, // 21: entity.v1.EntityService.GetField:input_type -> entity.v1.GetFieldRequest
-	17, // 22: entity.v1.EntityService.UpdateField:input_type -> entity.v1.UpdateFieldRequest
-	19, // 23: entity.v1.EntityService.DeleteField:input_type -> entity.v1.DeleteFieldRequest
-	21, // 24: entity.v1.EntityService.ListFields:input_type -> entity.v1.ListFieldsRequest
-	23, // 25: entity.v1.EntityService.SeedDefaultEntities:input_type -> entity.v1.SeedDefaultEntitiesRequest
-	4,  // 26: entity.v1.EntityService.CreateEntity:output_type -> entity.v1.CreateEntityResponse
-	6,  // 27: entity.v1.EntityService.GetEntity:output_type -> entity.v1.GetEntityResponse
-	8,  // 28: entity.v1.EntityService.UpdateEntity:output_type -> entity.v1.UpdateEntityResponse
-	10, // 29: entity.v1.EntityService.DeleteEntity:output_type -> entity.v1.DeleteEntityResponse
-	12, // 30: entity.v1.EntityService.ListEntities:output_type -> entity.v1.ListEntitiesResponse
-	14, // 31: entity.v1.EntityService.CreateField:output_type -> entity.v1.CreateFieldResponse
-	16, // 32: entity.v1.EntityService.GetField:output_type -> entity.v1.GetFieldResponse
-	18, // 33: entity.v1.EntityService.UpdateField:output_type -> entity.v1.UpdateFieldResponse
-	20, // 34: entity.v1.EntityService.DeleteField:output_type -> entity.v1.DeleteFieldResponse
-	22, // 35: entity.v1.EntityService.ListFields:output_type -> entity.v1.ListFieldsResponse
-	24, // 36: entity.v1.EntityService.SeedDefaultEntities:output_type -> entity.v1.SeedDefaultEntitiesResponse
-	26, // [26:37] is the sub-list for method output_type
-	15, // [15:26] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	1,  // 9: entity.v1.EntityWithFields.entity:type_name -> entity.v1.EntityDefinition
+	2,  // 10: entity.v1.EntityWithFields.fields:type_name -> entity.v1.FieldDefinition
+	13, // 11: entity.v1.GetOrganizationEntitiesJsonResponse.entities:type_name -> entity.v1.EntityWithFields
+	0,  // 12: entity.v1.CreateFieldRequest.field_type:type_name -> entity.v1.FieldType
+	2,  // 13: entity.v1.CreateFieldResponse.field:type_name -> entity.v1.FieldDefinition
+	2,  // 14: entity.v1.GetFieldResponse.field:type_name -> entity.v1.FieldDefinition
+	2,  // 15: entity.v1.UpdateFieldResponse.field:type_name -> entity.v1.FieldDefinition
+	2,  // 16: entity.v1.ListFieldsResponse.fields:type_name -> entity.v1.FieldDefinition
+	1,  // 17: entity.v1.SeedDefaultEntitiesResponse.entities:type_name -> entity.v1.EntityDefinition
+	3,  // 18: entity.v1.EntityService.CreateEntity:input_type -> entity.v1.CreateEntityRequest
+	5,  // 19: entity.v1.EntityService.GetEntity:input_type -> entity.v1.GetEntityRequest
+	7,  // 20: entity.v1.EntityService.UpdateEntity:input_type -> entity.v1.UpdateEntityRequest
+	9,  // 21: entity.v1.EntityService.DeleteEntity:input_type -> entity.v1.DeleteEntityRequest
+	11, // 22: entity.v1.EntityService.ListEntities:input_type -> entity.v1.ListEntitiesRequest
+	14, // 23: entity.v1.EntityService.GetOrganizationEntitiesJson:input_type -> entity.v1.GetOrganizationEntitiesJsonRequest
+	16, // 24: entity.v1.EntityService.CreateField:input_type -> entity.v1.CreateFieldRequest
+	18, // 25: entity.v1.EntityService.GetField:input_type -> entity.v1.GetFieldRequest
+	20, // 26: entity.v1.EntityService.UpdateField:input_type -> entity.v1.UpdateFieldRequest
+	22, // 27: entity.v1.EntityService.DeleteField:input_type -> entity.v1.DeleteFieldRequest
+	24, // 28: entity.v1.EntityService.ListFields:input_type -> entity.v1.ListFieldsRequest
+	26, // 29: entity.v1.EntityService.SeedDefaultEntities:input_type -> entity.v1.SeedDefaultEntitiesRequest
+	4,  // 30: entity.v1.EntityService.CreateEntity:output_type -> entity.v1.CreateEntityResponse
+	6,  // 31: entity.v1.EntityService.GetEntity:output_type -> entity.v1.GetEntityResponse
+	8,  // 32: entity.v1.EntityService.UpdateEntity:output_type -> entity.v1.UpdateEntityResponse
+	10, // 33: entity.v1.EntityService.DeleteEntity:output_type -> entity.v1.DeleteEntityResponse
+	12, // 34: entity.v1.EntityService.ListEntities:output_type -> entity.v1.ListEntitiesResponse
+	15, // 35: entity.v1.EntityService.GetOrganizationEntitiesJson:output_type -> entity.v1.GetOrganizationEntitiesJsonResponse
+	17, // 36: entity.v1.EntityService.CreateField:output_type -> entity.v1.CreateFieldResponse
+	19, // 37: entity.v1.EntityService.GetField:output_type -> entity.v1.GetFieldResponse
+	21, // 38: entity.v1.EntityService.UpdateField:output_type -> entity.v1.UpdateFieldResponse
+	23, // 39: entity.v1.EntityService.DeleteField:output_type -> entity.v1.DeleteFieldResponse
+	25, // 40: entity.v1.EntityService.ListFields:output_type -> entity.v1.ListFieldsResponse
+	27, // 41: entity.v1.EntityService.SeedDefaultEntities:output_type -> entity.v1.SeedDefaultEntitiesResponse
+	30, // [30:42] is the sub-list for method output_type
+	18, // [18:30] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_entity_v1_entity_proto_init() }
@@ -1829,14 +1997,14 @@ func file_entity_v1_entity_proto_init() {
 		return
 	}
 	file_entity_v1_entity_proto_msgTypes[6].OneofWrappers = []any{}
-	file_entity_v1_entity_proto_msgTypes[16].OneofWrappers = []any{}
+	file_entity_v1_entity_proto_msgTypes[19].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_entity_v1_entity_proto_rawDesc), len(file_entity_v1_entity_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   24,
+			NumMessages:   27,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -104,6 +104,23 @@ message ListEntitiesResponse {
   repeated EntityDefinition entities = 1;
 }
 
+message EntityWithFields {
+  EntityDefinition entity = 1;
+  repeated FieldDefinition fields = 2;
+}
+
+message GetOrganizationEntitiesJsonRequest {
+  string organization_id = 1;
+}
+
+message GetOrganizationEntitiesJsonResponse {
+  repeated EntityWithFields entities = 1;
+  // protojson encoding of this response's entities (the json field itself
+  // is empty during encoding and omitted), for consumers that want the
+  // whole organization schema as a single JSON document.
+  string json = 2;
+}
+
 // Field RPCs
 
 message CreateFieldRequest {
@@ -186,6 +203,7 @@ service EntityService {
   rpc UpdateEntity(UpdateEntityRequest) returns (UpdateEntityResponse);
   rpc DeleteEntity(DeleteEntityRequest) returns (DeleteEntityResponse);
   rpc ListEntities(ListEntitiesRequest) returns (ListEntitiesResponse);
+  rpc GetOrganizationEntitiesJson(GetOrganizationEntitiesJsonRequest) returns (GetOrganizationEntitiesJsonResponse);
 
   // Fields
   rpc CreateField(CreateFieldRequest) returns (CreateFieldResponse);
