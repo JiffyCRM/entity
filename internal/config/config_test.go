@@ -18,11 +18,15 @@ func TestLoadDefaults(t *testing.T) {
 	os.Setenv("DATABASE_URL", "postgres://entity:entity@localhost:5436/entity?sslmode=delete")
 	os.Unsetenv("GRPC_PORT")
 	os.Unsetenv("MEMBERSHIP_ADDR")
+	os.Unsetenv("LOG_ADDR")
 	os.Unsetenv("LOG_LEVEL")
 
 	cfg, err := Load()
 	if err != nil {
 		t.Fatalf("Load() error = %v", err)
+	}
+	if cfg.LogAddr != "localhost:50056" {
+		t.Fatalf("log addr = %s, want localhost:50056", cfg.LogAddr)
 	}
 	if cfg.DatabaseURL != "postgres://entity:entity@localhost:5436/entity?sslmode=delete" {
 		t.Fatalf("database url = %s", cfg.DatabaseURL)
@@ -42,11 +46,15 @@ func TestLoadCustomValues(t *testing.T) {
 	os.Setenv("DATABASE_URL", "postgres://entity:entity@localhost:5436/entity?sslmode=disable")
 	os.Setenv("GRPC_PORT", "50055")
 	os.Setenv("MEMBERSHIP_ADDR", "membership:50052")
+	os.Setenv("LOG_ADDR", "log:50056")
 	os.Setenv("LOG_LEVEL", "debug")
 
 	cfg, err := Load()
 	if err != nil {
 		t.Fatalf("Load() error = %v", err)
+	}
+	if cfg.LogAddr != "log:50056" {
+		t.Fatalf("log addr = %s, want log:50056", cfg.LogAddr)
 	}
 	if cfg.GRPCPort != 50055 {
 		t.Fatalf("port = %d, want 50055", cfg.GRPCPort)

@@ -11,6 +11,7 @@ import (
 type Config struct {
 	DatabaseURL    string
 	MembershipAddr string
+	LogAddr        string
 	GRPCPort       int
 	LogLevel       slog.Level
 }
@@ -35,6 +36,11 @@ func Load() (*Config, error) {
 		membershipAddr = "localhost:50052"
 	}
 
+	logAddr := os.Getenv("LOG_ADDR")
+	if logAddr == "" {
+		logAddr = "localhost:50056"
+	}
+
 	level, err := parseLogLevel(os.Getenv("LOG_LEVEL"))
 	if err != nil {
 		return nil, err
@@ -43,6 +49,7 @@ func Load() (*Config, error) {
 	return &Config{
 		DatabaseURL:    dbURL,
 		MembershipAddr: membershipAddr,
+		LogAddr:        logAddr,
 		GRPCPort:       port,
 		LogLevel:       level,
 	}, nil

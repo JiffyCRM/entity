@@ -23,13 +23,15 @@ type EntityService struct {
 
 	store      store.Store
 	permClient PermissionChecker
+	audit      AuditLogger
 	logger     *slog.Logger
 }
 
-func New(st store.Store, permClient PermissionChecker, logger *slog.Logger) *EntityService {
+func New(st store.Store, permClient PermissionChecker, auditLogger AuditLogger, logger *slog.Logger) *EntityService {
 	return &EntityService{
 		store:      st,
 		permClient: permClient,
+		audit:      auditLogger,
 		logger:     logger,
 	}
 }

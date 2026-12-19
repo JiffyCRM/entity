@@ -9,6 +9,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	entityv1 "github.com/JiffyCRM/entity/api/entity/v1"
+	"github.com/JiffyCRM/entity/internal/audit"
 	"github.com/JiffyCRM/entity/internal/permission"
 	"github.com/JiffyCRM/entity/internal/store"
 )
@@ -49,6 +50,7 @@ func (s *EntityService) CreateEntity(ctx context.Context, req *entityv1.CreateEn
 		return nil, s.mapStoreError("CreateEntity", err)
 	}
 
+	s.auditAppend(ctx, entityAuditEntry(userID, organizationID, audit.EventCreateEntity, entity.ID, req.GetIsAgentic()))
 	return &entityv1.CreateEntityResponse{Entity: entityToProto(entity)}, nil
 }
 
@@ -122,6 +124,7 @@ func (s *EntityService) UpdateEntity(ctx context.Context, req *entityv1.UpdateEn
 	if err != nil {
 		return nil, s.mapStoreError("UpdateEntity", err)
 	}
+	s.auditAppend(ctx, entityAuditEntry(userID, organizationID, audit.EventUpdateEntity, entity.ID, req.GetIsAgentic()))
 	return &entityv1.UpdateEntityResponse{Entity: entityToProto(entity)}, nil
 }
 
@@ -149,6 +152,7 @@ func (s *EntityService) DeleteEntity(ctx context.Context, req *entityv1.DeleteEn
 	}); err != nil {
 		return nil, s.mapStoreError("DeleteEntity", err)
 	}
+	s.auditAppend(ctx, entityAuditEntry(userID, organizationID, audit.EventDeleteEntity, entityID, req.GetIsAgentic()))
 	return &entityv1.DeleteEntityResponse{}, nil
 }
 

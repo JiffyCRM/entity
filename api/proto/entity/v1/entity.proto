@@ -63,6 +63,7 @@ message CreateEntityRequest {
   string name = 2;
   string display_name = 3;
   string description = 4;
+  bool is_agentic = 5; // set true by the agent service; UI leaves false
 }
 
 message CreateEntityResponse {
@@ -83,6 +84,7 @@ message UpdateEntityRequest {
   string id = 2;
   optional string display_name = 3;
   optional string description = 4;  // rejected if is_default == true
+  bool is_agentic = 5;
 }
 
 message UpdateEntityResponse {
@@ -92,6 +94,7 @@ message UpdateEntityResponse {
 message DeleteEntityRequest {
   string organization_id = 1;
   string id = 2;
+  bool is_agentic = 3;
 }
 
 message DeleteEntityResponse {}
@@ -136,6 +139,7 @@ message CreateFieldRequest {
   repeated string enum_options = 10;
   string reference_entity_id = 11;
   int32 sort_order = 12;
+  bool is_agentic = 13;
 }
 
 message CreateFieldResponse {
@@ -161,6 +165,7 @@ message UpdateFieldRequest {
   optional bool is_sensitive = 7;
   repeated string enum_options = 8;
   optional int32 sort_order = 9;
+  bool is_agentic = 10;
 }
 
 message UpdateFieldResponse {
@@ -170,6 +175,7 @@ message UpdateFieldResponse {
 message DeleteFieldRequest {
   string organization_id = 1;
   string id = 2;
+  bool is_agentic = 3;
 }
 
 message DeleteFieldResponse {}

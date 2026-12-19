@@ -51,7 +51,7 @@ func TestSecurityCreateEntityDenied(t *testing.T) {
 	orgID := uuid.New()
 	deny := &denyPermClient{denyCodes: map[string]bool{permission.EntityDefinitionCreate: true}}
 	fake := &fakeStore{}
-	svc := New(fake, deny, testLogger())
+	svc := New(fake, deny, &fakeAudit{}, testLogger())
 	ctx := securityCtx(t)
 
 	_, err := svc.CreateEntity(ctx, &entityv1.CreateEntityRequest{
@@ -68,7 +68,7 @@ func TestSecurityReadEntityDenied(t *testing.T) {
 	entityID := uuid.New()
 	deny := &denyPermClient{denyCodes: map[string]bool{permission.EntityDefinitionRead: true}}
 	fake := &fakeStore{}
-	svc := New(fake, deny, testLogger())
+	svc := New(fake, deny, &fakeAudit{}, testLogger())
 	ctx := securityCtx(t)
 
 	_, err := svc.GetEntity(ctx, &entityv1.GetEntityRequest{
@@ -85,7 +85,7 @@ func TestSecurityUpdateEntityDenied(t *testing.T) {
 	entityID := uuid.New()
 	deny := &denyPermClient{denyCodes: map[string]bool{permission.EntityDefinitionUpdate: true}}
 	fake := &fakeStore{}
-	svc := New(fake, deny, testLogger())
+	svc := New(fake, deny, &fakeAudit{}, testLogger())
 	ctx := securityCtx(t)
 
 	displayName := "x"
@@ -104,7 +104,7 @@ func TestSecurityDeleteEntityDenied(t *testing.T) {
 	entityID := uuid.New()
 	deny := &denyPermClient{denyCodes: map[string]bool{permission.EntityDefinitionDelete: true}}
 	fake := &fakeStore{}
-	svc := New(fake, deny, testLogger())
+	svc := New(fake, deny, &fakeAudit{}, testLogger())
 	ctx := securityCtx(t)
 
 	_, err := svc.DeleteEntity(ctx, &entityv1.DeleteEntityRequest{
@@ -120,7 +120,7 @@ func TestSecurityListEntitiesDenied(t *testing.T) {
 	orgID := uuid.New()
 	deny := &denyPermClient{denyCodes: map[string]bool{permission.EntityDefinitionRead: true}}
 	fake := &fakeStore{}
-	svc := New(fake, deny, testLogger())
+	svc := New(fake, deny, &fakeAudit{}, testLogger())
 	ctx := securityCtx(t)
 
 	_, err := svc.ListEntities(ctx, &entityv1.ListEntitiesRequest{
@@ -136,7 +136,7 @@ func TestSecurityCreateFieldDenied(t *testing.T) {
 	entityID := uuid.New()
 	deny := &denyPermClient{denyCodes: map[string]bool{permission.EntityFieldCreate: true}}
 	fake := &fakeStore{}
-	svc := New(fake, deny, testLogger())
+	svc := New(fake, deny, &fakeAudit{}, testLogger())
 	ctx := securityCtx(t)
 
 	_, err := svc.CreateField(ctx, &entityv1.CreateFieldRequest{
@@ -155,7 +155,7 @@ func TestSecurityGetFieldDenied(t *testing.T) {
 	fieldID := uuid.New()
 	deny := &denyPermClient{denyCodes: map[string]bool{permission.EntityFieldRead: true}}
 	fake := &fakeStore{}
-	svc := New(fake, deny, testLogger())
+	svc := New(fake, deny, &fakeAudit{}, testLogger())
 	ctx := securityCtx(t)
 
 	_, err := svc.GetField(ctx, &entityv1.GetFieldRequest{
@@ -172,7 +172,7 @@ func TestSecurityUpdateFieldDenied(t *testing.T) {
 	fieldID := uuid.New()
 	deny := &denyPermClient{denyCodes: map[string]bool{permission.EntityFieldUpdate: true}}
 	fake := &fakeStore{}
-	svc := New(fake, deny, testLogger())
+	svc := New(fake, deny, &fakeAudit{}, testLogger())
 	ctx := securityCtx(t)
 
 	displayName := "x"
@@ -191,7 +191,7 @@ func TestSecurityDeleteFieldDenied(t *testing.T) {
 	fieldID := uuid.New()
 	deny := &denyPermClient{denyCodes: map[string]bool{permission.EntityFieldDelete: true}}
 	fake := &fakeStore{}
-	svc := New(fake, deny, testLogger())
+	svc := New(fake, deny, &fakeAudit{}, testLogger())
 	ctx := securityCtx(t)
 
 	_, err := svc.DeleteField(ctx, &entityv1.DeleteFieldRequest{
@@ -208,7 +208,7 @@ func TestSecurityListFieldsDenied(t *testing.T) {
 	entityID := uuid.New()
 	deny := &denyPermClient{denyCodes: map[string]bool{permission.EntityFieldRead: true}}
 	fake := &fakeStore{}
-	svc := New(fake, deny, testLogger())
+	svc := New(fake, deny, &fakeAudit{}, testLogger())
 	ctx := securityCtx(t)
 
 	_, err := svc.ListFields(ctx, &entityv1.ListFieldsRequest{
@@ -227,7 +227,7 @@ func TestSecurityInvalidUUIDOrganizationID(t *testing.T) {
 		},
 	}
 	fake := &fakeStore{}
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := securityCtx(t)
 
 	_, err := svc.CreateEntity(ctx, &entityv1.CreateEntityRequest{
@@ -247,7 +247,7 @@ func TestSecurityInvalidUUIDEntityID(t *testing.T) {
 		},
 	}
 	fake := &fakeStore{}
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := securityCtx(t)
 
 	_, err := svc.GetEntity(ctx, &entityv1.GetEntityRequest{
@@ -266,7 +266,7 @@ func TestSecurityEmptyOrganizationID(t *testing.T) {
 		},
 	}
 	fake := &fakeStore{}
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := securityCtx(t)
 
 	_, err := svc.CreateEntity(ctx, &entityv1.CreateEntityRequest{
@@ -282,7 +282,7 @@ func TestSecurityMissingXUserID(t *testing.T) {
 	orgID := uuid.New()
 	perm := &fakePermClient{}
 	fake := &fakeStore{}
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 
 	_, err := svc.CreateEntity(context.Background(), &entityv1.CreateEntityRequest{
 		OrganizationId: orgID.String(),
@@ -323,7 +323,7 @@ func TestSecurityOrgScopingOnStoreCalls(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := securityCtx(t)
 
 	_, err := svc.GetEntity(ctx, &entityv1.GetEntityRequest{

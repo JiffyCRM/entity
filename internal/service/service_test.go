@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"io"
 	"log/slog"
 	"testing"
 
@@ -121,7 +122,7 @@ func (f *fakeStore) SeedField(ctx context.Context, input store.SeedFieldInput) (
 }
 
 func testLogger() *slog.Logger {
-	return slog.New(slog.NewTextHandler(nil, nil))
+	return slog.New(slog.NewTextHandler(io.Discard, nil))
 }
 
 func contextForUser(t *testing.T, userID uuid.UUID) context.Context {
@@ -181,7 +182,7 @@ func TestCreateEntity(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	_, err := svc.CreateEntity(ctx, &entityv1.CreateEntityRequest{
@@ -209,7 +210,7 @@ func TestCreateEntityMissingPermission(t *testing.T) {
 	}
 
 	fake := &fakeStore{}
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	_, err := svc.CreateEntity(ctx, &entityv1.CreateEntityRequest{
@@ -250,7 +251,7 @@ func TestUpdateEntityDescriptionLock(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	newDesc := "new description"
@@ -300,7 +301,7 @@ func TestUpdateEntityDescriptionLockNotDefault(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	newDesc := "updated"
@@ -345,7 +346,7 @@ func TestCreateFieldDescriptionLock(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	newDesc := "new description"
@@ -409,7 +410,7 @@ func TestSeedDefaultEntities(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	resp, err := svc.SeedDefaultEntities(ctx, &entityv1.SeedDefaultEntitiesRequest{
@@ -465,7 +466,7 @@ func TestGetEntity(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	resp, err := svc.GetEntity(ctx, &entityv1.GetEntityRequest{
@@ -497,7 +498,7 @@ func TestGetEntityNotFound(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	_, err := svc.GetEntity(ctx, &entityv1.GetEntityRequest{
@@ -531,7 +532,7 @@ func TestListEntities(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	resp, err := svc.ListEntities(ctx, &entityv1.ListEntitiesRequest{
@@ -565,7 +566,7 @@ func TestDeleteEntity(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	_, err := svc.DeleteEntity(ctx, &entityv1.DeleteEntityRequest{
@@ -594,7 +595,7 @@ func TestDeleteEntityNotFound(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	_, err := svc.DeleteEntity(ctx, &entityv1.DeleteEntityRequest{
@@ -641,7 +642,7 @@ func TestCreateField(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	_, err := svc.CreateField(ctx, &entityv1.CreateFieldRequest{
@@ -684,7 +685,7 @@ func TestGetField(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	resp, err := svc.GetField(ctx, &entityv1.GetFieldRequest{
@@ -722,7 +723,7 @@ func TestListFields(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	resp, err := svc.ListFields(ctx, &entityv1.ListFieldsRequest{
@@ -749,6 +750,9 @@ func TestDeleteField(t *testing.T) {
 	}
 
 	fake := &fakeStore{
+		getFieldFn: func(ctx context.Context, input store.GetFieldInput) (store.FieldDefinition, error) {
+			return store.FieldDefinition{ID: fieldID, EntityID: uuid.New(), OrganizationID: orgID}, nil
+		},
 		deleteFieldFn: func(ctx context.Context, input store.DeleteFieldInput) error {
 			if input.OrganizationID != orgID || input.ID != fieldID {
 				t.Fatalf("DeleteField called with wrong args: %s/%s", input.OrganizationID, input.ID)
@@ -757,7 +761,7 @@ func TestDeleteField(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	_, err := svc.DeleteField(ctx, &entityv1.DeleteFieldRequest{
@@ -805,7 +809,7 @@ func TestUpdateEntityHappyPath(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	displayName := "Updated Account"
@@ -857,7 +861,7 @@ func TestUpdateFieldHappyPath(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	displayName := "Updated Name"
@@ -887,7 +891,7 @@ func TestCreateEntityAlreadyExists(t *testing.T) {
 		},
 	}
 
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 	ctx := contextForUser(t, userID)
 
 	_, err := svc.CreateEntity(ctx, &entityv1.CreateEntityRequest{
@@ -904,7 +908,7 @@ func TestCreateEntityMissingXUserID(t *testing.T) {
 
 	perm := &fakePermClient{}
 	fake := &fakeStore{}
-	svc := New(fake, perm, testLogger())
+	svc := New(fake, perm, &fakeAudit{}, testLogger())
 
 	_, err := svc.CreateEntity(context.Background(), &entityv1.CreateEntityRequest{
 		OrganizationId: orgID.String(),

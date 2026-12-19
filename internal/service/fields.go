@@ -9,6 +9,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	entityv1 "github.com/JiffyCRM/entity/api/entity/v1"
+	"github.com/JiffyCRM/entity/internal/audit"
 	"github.com/JiffyCRM/entity/internal/permission"
 	"github.com/JiffyCRM/entity/internal/store"
 )
@@ -81,6 +82,7 @@ func (s *EntityService) CreateField(ctx context.Context, req *entityv1.CreateFie
 		return nil, s.mapStoreError("CreateField", err)
 	}
 
+	s.auditAppend(ctx, fieldAuditEntry(userID, organizationID, audit.EventCreateField, field.EntityID, field.ID, req.GetIsAgentic()))
 	return &entityv1.CreateFieldResponse{Field: fieldToProto(field)}, nil
 }
 
@@ -163,6 +165,7 @@ func (s *EntityService) UpdateField(ctx context.Context, req *entityv1.UpdateFie
 	if err != nil {
 		return nil, s.mapStoreError("UpdateField", err)
 	}
+	s.auditAppend(ctx, fieldAuditEntry(userID, organizationID, audit.EventUpdateField, field.EntityID, field.ID, req.GetIsAgentic()))
 	return &entityv1.UpdateFieldResponse{Field: fieldToProto(field)}, nil
 }
 
@@ -184,12 +187,22 @@ func (s *EntityService) DeleteField(ctx context.Context, req *entityv1.DeleteFie
 		return nil, err
 	}
 
+	// Fetch first so the audit entry can carry the parent entity subject.
+	existing, err := s.store.GetField(ctx, store.GetFieldInput{
+		OrganizationID: organizationID,
+		ID:             fieldID,
+	})
+	if err != nil {
+		return nil, s.mapStoreError("DeleteField", err)
+	}
+
 	if err := s.store.DeleteField(ctx, store.DeleteFieldInput{
 		OrganizationID: organizationID,
 		ID:             fieldID,
 	}); err != nil {
 		return nil, s.mapStoreError("DeleteField", err)
 	}
+	s.auditAppend(ctx, fieldAuditEntry(userID, organizationID, audit.EventDeleteField, existing.EntityID, fieldID, req.GetIsAgentic()))
 	return &entityv1.DeleteFieldResponse{}, nil
 }
 
